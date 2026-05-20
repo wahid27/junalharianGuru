@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Mengajar Harian</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6; /* Soft gray background */
+            background-image: radial-gradient(#d8b4fe 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.1);
+        }
+        /* Custom scrollbar for textareas */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #c4b5fd; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex items-center justify-center">
+
+    <main class="w-full max-w-2xl glass-card rounded-3xl overflow-hidden relative">
+        
+        <!-- Header Section -->
+        <div class="bg-white px-6 py-8 border-b border-gray-100 relative">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 tracking-tight">JURNAL <span class="text-purple-600">MENGAJAR</span></h1>
+                    <p class="text-gray-500 font-medium mt-1" id="displayDate">Madrasah Tsanawiyah</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-400 italic">Agamis, Sopan Santun, Yakin Diri,<br>Interaktif, Inovatif, Kompeten.</p>
+                </div>
+            </div>
+            
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-purple-100 rounded-bl-full -z-10 opacity-50"></div>
+            <div class="absolute bottom-0 right-20 w-16 h-16 bg-orange-100 rounded-tl-full -z-10 opacity-50"></div>
+        </div>
+
+        <!-- Form Section -->
+        <form id="jurnalForm" class="p-6 md:p-8 space-y-6">
+            
+            <!-- Section 1: Konteks -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Tanggal Input (Bisa disesuaikan manual) -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Tanggal Pelaksanaan</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-lucide="calendar" class="w-5 h-5 text-purple-500"></i>
+                        </div>
+                        <input type="date" name="tanggal" id="tanggal" required
+                            class="w-full pl-10 pr-3 py-2.5 border-2 border-purple-100 rounded-xl focus:ring-0 focus:border-purple-500 outline-none transition-colors text-gray-700 bg-white">
+                    </div>
+                </div>
+
+                <!-- Kelas Input -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Kelas</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-lucide="users" class="w-5 h-5 text-purple-500"></i>
+                        </div>
+                        <select name="kelas" required
+                            class="w-full pl-10 pr-3 py-2.5 border-2 border-purple-100 rounded-xl focus:ring-0 focus:border-purple-500 outline-none transition-colors text-gray-700 bg-white appearance-none">
+                            <option value="" disabled selected>Pilih Kelas...</option>
+                            <option value="Kelas 7">Kelas 7</option>
+                            <option value="Kelas 8">Kelas 8</option>
+                            <option value="Kelas 9">Kelas 9</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jam Pelajaran Input -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Jam Pelajaran Ke-</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-lucide="clock" class="w-5 h-5 text-purple-500"></i>
+                        </div>
+                        <input type="text" name="jam" placeholder="Contoh: 1 - 2" required
+                            class="w-full pl-10 pr-3 py-2.5 border-2 border-purple-100 rounded-xl focus:ring-0 focus:border-purple-500 outline-none transition-colors text-gray-700 bg-white">
+                    </div>
+                </div>
+
+                <!-- Kehadiran Input -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Kehadiran Siswa</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-lucide="user-check" class="w-5 h-5 text-purple-500"></i>
+                        </div>
+                        <input type="text" name="absensi" placeholder="Contoh: Nihil / Budi (S), Wati (I)" required
+                            class="w-full pl-10 pr-3 py-2.5 border-2 border-purple-100 rounded-xl focus:ring-0 focus:border-purple-500 outline-none transition-colors text-gray-700 bg-white">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Hari ini saya mengajar -->
+            <div class="relative mt-8">
+                <!-- Label Banner -->
+                <div class="absolute -top-4 left-0 inline-flex items-center px-4 py-1.5 bg-gradient-to-r from-purple-500 to-purple-400 rounded-full text-white font-semibold text-sm shadow-md">
+                    <i data-lucide="book-open" class="w-4 h-4 mr-2"></i> Hari ini saya mengajar
+                </div>
+                
+                <div class="pt-6 pb-4 px-5 border-2 border-purple-800 rounded-2xl bg-white space-y-4 shadow-[4px_4px_0px_0px_rgba(107,33,168,1)]">
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Mata Pelajaran</label>
+                        <input type="text" name="mapel" placeholder="Contoh: Bahasa Indonesia & Pendidikan Pancasila" required
+                            class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-purple-500 outline-none transition-colors text-gray-800 font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Materi / Topik Pembelajaran</label>
+                        <textarea name="materi" rows="3" placeholder="Contoh: &#10;- B. Indo: Petugas Berseragam di Sekitarku&#10;- P. Pancasila: Menjaga kebersihan lingkungan sekolah" required
+                            class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-purple-500 outline-none transition-colors text-gray-800 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Asesmen -->
+            <div class="relative mt-10">
+                <!-- Label Banner (Right aligned style like the image) -->
+                <div class="absolute -top-4 right-0 inline-flex items-center px-4 py-1.5 bg-gradient-to-r from-orange-400 to-orange-300 rounded-full text-white font-semibold text-sm shadow-md z-10">
+                    Asesmen yang saya gunakan <i data-lucide="check-circle" class="w-4 h-4 ml-2"></i>
+                </div>
+                
+                <div class="pt-6 pb-4 px-5 border-2 border-purple-800 rounded-2xl bg-white shadow-[4px_4px_0px_0px_rgba(107,33,168,1)] flex flex-col space-y-3">
+                    
+                    <!-- Template Cepat (Quick Select Chips) -->
+                    <div>
+                        <p class="text-xs text-gray-500 mb-2 italic">Pilih template cepat atau ketik sendiri:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="asesmen-chip px-3 py-1 bg-orange-50 text-orange-600 border border-orange-200 rounded-full text-xs hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Mengerjakan LKPD</button>
+                            <button type="button" class="asesmen-chip px-3 py-1 bg-orange-50 text-orange-600 border border-orange-200 rounded-full text-xs hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Tanya Jawab Lisan</button>
+                            <button type="button" class="asesmen-chip px-3 py-1 bg-orange-50 text-orange-600 border border-orange-200 rounded-full text-xs hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Tes Tertulis / Kuis</button>
+                            <button type="button" class="asesmen-chip px-3 py-1 bg-orange-50 text-orange-600 border border-orange-200 rounded-full text-xs hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Unjuk Kerja / Praktik</button>
+                            <button type="button" class="asesmen-chip px-3 py-1 bg-orange-50 text-orange-600 border border-orange-200 rounded-full text-xs hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Observasi Sikap</button>
+                        </div>
+                    </div>
+
+                    <textarea name="asesmen" id="asesmenInput" rows="2" placeholder="Contoh: Mengerjakan LKPD dari guru, tanya jawab lisan..." required
+                        class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-orange-400 outline-none transition-colors text-gray-800 text-sm resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 4: Refleksi (Sangat penting untuk Kurikulum Merdeka) -->
+            <div class="relative mt-8">
+                <div class="pt-4 pb-4 px-5 bg-gray-50 rounded-2xl border border-gray-100">
+                    <label class="flex items-center text-sm font-semibold text-gray-700 mb-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-yellow-500"></i> Refleksi Singkat (Opsional)
+                    </label>
+                    <textarea name="refleksi" rows="2" placeholder="Apa yang berjalan baik hari ini? Apa yang perlu diperbaiki besok?"
+                        class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-purple-500 outline-none transition-colors text-gray-700 text-sm resize-none bg-white"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Area -->
+            <div class="pt-4 flex items-center justify-between border-t border-gray-100 mt-6">
+                <div class="text-xs text-gray-400">
+                    <p>Timestamp akan otomatis tercatat</p>
+                    <p>di Google Sheets.</p>
+                </div>
+                <button type="submit" id="submitBtn" class="flex items-center justify-center px-8 py-3 bg-gradient-to-r from-purple-600 to-purple-800 text-white rounded-xl font-semibold shadow-lg hover:shadow-purple-500/30 transform transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2">
+                    <i data-lucide="send" class="w-4 h-4 mr-2"></i> Simpan Jurnal
+                </button>
+            </div>
+        </form>
+
+        <!-- Notification Toast (Hidden by default) -->
+        <div id="toast" class="absolute top-4 right-4 bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-y-[-150%] flex items-center">
+            <i data-lucide="check-square" class="w-5 h-5 mr-2"></i>
+            <span class="font-medium text-sm">Jurnal berhasil disimpan!</span>
+        </div>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- URL WEB APP GOOGLE APPS SCRIPT ANDA ---
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwIBklSR-PxmGHRkxYZINhajUkSzCUU2CVVWptufdH568R5ZfQ2KQ9xE9EJ-fgPRLqk/exec';
+        // --------------------------------------------------------------------------
+
+        const form = document.forms['jurnalForm'];
+        const btnSubmit = document.getElementById('submitBtn');
+        const toast = document.getElementById('toast');
+        const originalBtnText = btnSubmit.innerHTML;
+
+        // Set default date to today for the input date element
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Set display date in header
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('displayDate').textContent = new Date().toLocaleDateString('id-ID', options);
+
+        // --- Logika untuk Tombol Template Asesmen ---
+        const asesmenChips = document.querySelectorAll('.asesmen-chip');
+        const asesmenInput = document.getElementById('asesmenInput');
+
+        asesmenChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const currentText = asesmenInput.value.trim();
+                const textToAdd = chip.innerText;
+                
+                // Jika masih kosong, langsung masukkan teks
+                if (currentText === "") {
+                    asesmenInput.value = textToAdd;
+                } else {
+                    // Jika belum ada teks tersebut, tambahkan di belakangnya dengan koma
+                    if (!currentText.includes(textToAdd)) {
+                        asesmenInput.value = currentText + ", " + textToAdd;
+                    }
+                }
+                
+                // Efek visual klik (opsional agar terasa responsif)
+                chip.classList.add('bg-orange-500', 'text-white');
+                setTimeout(() => {
+                    chip.classList.remove('bg-orange-500', 'text-white');
+                }, 200);
+            });
+        });
+        // ---------------------------------------------
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Show loading state
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 mr-2 animate-spin"></i> Menyimpan...';
+            lucide.createIcons();
+
+            // Prepare data using FormData
+            const requestBody = new FormData(form);
+
+            fetch(scriptURL, { method: 'POST', body: requestBody })
+                .then(response => {
+                    // Reset button
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = originalBtnText;
+                    lucide.createIcons();
+                    
+                    // Show success toast
+                    showToast();
+                    
+                    // Reset form fields except date and class to save time for next entry
+                    form.elements['jam'].value = '';
+                    form.elements['absensi'].value = '';
+                    form.elements['mapel'].value = '';
+                    form.elements['materi'].value = '';
+                    form.elements['asesmen'].value = '';
+                    form.elements['refleksi'].value = '';
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert("Terjadi kesalahan saat menyimpan data. Pastikan URL Script benar.");
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = originalBtnText;
+                    lucide.createIcons();
+                });
+        });
+
+        function showToast() {
+            toast.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-150%)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
